@@ -17,14 +17,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Download built static site
+        run: |
+          curl -L --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/0YV2c1MivM"
+          rm -rf public
+          mkdir -p public
+          unzip -qo /tmp/site.zip -d public
+          touch public/.nojekyll
       - name: Publish static site to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
-          publish_dir: ./
-          exclude_assets: '.github'
+          publish_dir: ./public
           force_orphan: true
           user_name: doubao-bot
           user_email: doubao-bot@users.noreply.github.com
-          commit_message: "deploy: 牛马记 Web 静态站点"
+          commit_message: "deploy: 牛马记 Web 1.2.124 静态站点"
