@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download built static site
         run: |
-          curl -L --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/XAlkD1VMR5"
+          curl -L --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/EUrKVi8NbI"
           rm -rf public
           mkdir -p public
           unzip -qo /tmp/site.zip -d public
@@ -33,4 +33,4 @@ jobs:
           force_orphan: true
           user_name: doubao-bot
           user_email: doubao-bot@users.noreply.github.com
-          commit_message: "deploy: 牛马记 Web 1.2.132 v8 修复"
+          commit_message: "deploy: 牛马记 Web 1.2.133 待办修复"
