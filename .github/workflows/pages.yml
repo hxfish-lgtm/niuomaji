@@ -34,4 +34,4 @@ jobs:
           user_name: doubao-bot
           user_email: doubao-bot@users.noreply.github.com
           commit_message: "deploy: 牛马记 Web 1.2.146"
-# retrigger: 1.2.146 v113
+# retrigger: 1.2.146 v113 (2)
