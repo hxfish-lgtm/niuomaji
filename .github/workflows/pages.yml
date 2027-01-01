@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download built static site
         run: |
-          curl -L --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/rwmVm5atWu"
+          curl -L --fail --retry 5 --retry-all-errors --retry-delay 3 -o /tmp/site.zip "https://aka.doubaocdn.com/s/ZWg49CUVYs"
           rm -rf public
           mkdir -p public
           unzip -qo /tmp/site.zip -d public
@@ -34,4 +34,4 @@ jobs:
           user_name: doubao-bot
           user_email: doubao-bot@users.noreply.github.com
           commit_message: "deploy: 牛马记 Web 1.2.146"
-# retrigger: 1.2.146 v113 (2)
+# retrigger: 1.2.146 v113 (3, fresh zip URL + curl retry)
